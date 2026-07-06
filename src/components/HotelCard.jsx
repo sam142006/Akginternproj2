@@ -19,20 +19,16 @@ export default function HotelCard({ hotel, onViewDetails }) {
 
   return (
     <div className="hotel-card animate-fade">
-      {/* Media slider */}
       <div className="card-media-wrapper">
-        {/* Rating Badge */}
         <div className="card-badge-rating">
           <span style={{ color: '#f59e0b' }}>★</span>
           <span>{parseFloat(hotel.rating || 0).toFixed(1)}</span>
         </div>
 
-        {/* Location Badge */}
         <div className="card-badge-location">
           {hotel.location}
         </div>
 
-        {/* Current Image */}
         <img 
           src={photos[photoIdx]} 
           className="card-img" 
@@ -40,7 +36,6 @@ export default function HotelCard({ hotel, onViewDetails }) {
           loading="lazy"
         />
 
-        {/* Slider Controls */}
         {photos.length > 1 && (
           <>
             <button className="card-slider-btn prev" onClick={handlePrevPhoto}>
@@ -52,7 +47,6 @@ export default function HotelCard({ hotel, onViewDetails }) {
           </>
         )}
 
-        {/* Indicators */}
         {photos.length > 1 && (
           <div className="card-slider-indicators">
             {photos.map((_, i) => (
@@ -65,7 +59,6 @@ export default function HotelCard({ hotel, onViewDetails }) {
         )}
       </div>
 
-      {/* Info Details */}
       <div className="card-info">
         <h4 className="card-title" title={hotel.name}>{hotel.name}</h4>
         <p className="card-desc">{hotel.description || "No description provided."}</p>

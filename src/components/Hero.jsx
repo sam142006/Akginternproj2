@@ -12,12 +12,10 @@ export default function Hero({ searchValue, setSearchValue, onSearchSubmit }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [inputVal, setInputVal] = useState(searchValue || "");
 
-  // Update local input state when prop changes
   useEffect(() => {
     setInputVal(searchValue || "");
   }, [searchValue]);
 
-  // Slideshow transition
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % HERO_IMAGES.length);
@@ -32,7 +30,6 @@ export default function Hero({ searchValue, setSearchValue, onSearchSubmit }) {
 
   return (
     <section className="hero-section">
-      {/* Dynamic Slide Background */}
       <div className="hero-slider">
         {HERO_IMAGES.map((src, index) => (
           <div 
@@ -54,15 +51,12 @@ export default function Hero({ searchValue, setSearchValue, onSearchSubmit }) {
         ))}
       </div>
 
-      {/* Dark overlay for text contrast */}
       <div className="hero-overlay"></div>
 
-      {/* Hero content */}
       <div className="hero-content">
         <h1 className="hero-title">Find Your Sanctuary</h1>
         <p className="hero-subtitle">Discover premium stays across India's top destinations with live rating and pricing insights.</p>
 
-        {/* Search Bar Form */}
         <form className="search-container" onSubmit={handleSubmit}>
           <div className="search-input-group">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

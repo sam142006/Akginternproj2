@@ -10,19 +10,13 @@ import { fetchHotels, createHotel, updateHotel, deleteHotel } from './utils/api'
 import './App.css';
 
 export default function App() {
-  // Theme state
   const [theme, setTheme] = useState(() => localStorage.getItem("hotel_haven_theme") || "light");
-  
-  // View mode: 'explore' | 'admin'
   const [viewMode, setViewMode] = useState('explore');
-
-  // Hotels list states
   const [hotels, setHotels] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Filters state
   const [filters, setFilters] = useState({
     search: "",
     location: "",
@@ -35,26 +29,20 @@ export default function App() {
     skip: 0
   });
 
-  // Modal active states
   const [activeHotelId, setActiveHotelId] = useState(null);
   const [adminActiveHotel, setAdminActiveHotel] = useState(null);
   const [showFormModal, setShowFormModal] = useState(false);
-
-  // Toast notifications state
   const [toasts, setToasts] = useState([]);
 
-  // Toast trigger function
   const addToast = useCallback((message, type = "success") => {
     const id = Date.now();
     setToasts(prev => [...prev, { id, message, type }]);
     
-    // Auto remove after 4.5 seconds
     setTimeout(() => {
       setToasts(prev => prev.filter(t => t.id !== id));
     }, 4500);
   }, []);
 
-  // Sync theme with HTML attribute
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("hotel_haven_theme", theme);
@@ -64,12 +52,10 @@ export default function App() {
     setTheme(prev => prev === 'light' ? 'dark' : 'light');
   };
 
-  // Fetch hotels whenever filters or viewMode changes
   const loadHotels = useCallback(() => {
     setLoading(true);
-    // If we're in admin mode, we fetch a larger list to display in the table, or let it follow normal filters
     const queryFilters = viewMode === 'admin' 
-      ? { ...filters, limit: 100, skip: 0 } // fetch up to 100 for admin overview
+      ? { ...filters, limit: 100, skip: 0 } 
       : filters;
 
     fetchHotels(queryFilters)
@@ -90,18 +76,16 @@ export default function App() {
     loadHotels();
   }, [loadHotels]);
 
-  // Search submit from Hero input
   const handleSearchSubmit = (searchVal) => {
     setFilters(prev => ({ ...prev, search: searchVal, skip: 0 }));
   };
 
-  // CRUD handlers
   const handleCreateHotel = (hotelData) => {
     createHotel(hotelData)
       .then((res) => {
         addToast(res.message || "Hotel created successfully!", "success");
         setShowFormModal(false);
-        loadHotels(); // Reload hotel list
+        loadHotels();
       })
       .catch((err) => {
         addToast("Error creating hotel. Please try again.", "danger");
@@ -147,7 +131,6 @@ export default function App() {
 
   return (
     <div className="app-container">
-      {/* Navigation Header */}
       <Header 
         viewMode={viewMode} 
         setViewMode={setViewMode} 
@@ -157,9 +140,7 @@ export default function App() {
 
       <main className="main-content">
         {viewMode === 'explore' ? (
-          /* EXPLORE VIEW */
           <>
-            {/* Carousel Banner with search input overlay */}
             <Hero 
               searchValue={filters.search} 
               setSearchValue={(val) => setFilters(prev => ({ ...prev, search: val }))}
@@ -167,13 +148,11 @@ export default function App() {
             />
 
             <div className="container-custom explorer-layout">
-              {/* Sidebar Filters */}
               <Filters 
                 filters={filters} 
                 setFilters={setFilters} 
               />
 
-              {/* Grid content and pagination */}
               {loading ? (
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '300px' }}>
                   <div style={{
@@ -204,7 +183,6 @@ export default function App() {
             </div>
           </>
         ) : (
-          /* PARTNER DASHBOARD (ADMIN CRUD VIEW) */
           <AdminDashboard 
             hotels={hotels} 
             onAddHotel={handleOpenAddForm} 
@@ -214,7 +192,6 @@ export default function App() {
         )}
       </main>
 
-      {/* Footer copyright */}
       <footer className="footer">
         <div className="container-custom">
           <p>
@@ -223,7 +200,6 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Hotel Details modal overlay */}
       {activeHotelId && (
         <HotelDetailsModal 
           hotelId={activeHotelId} 
@@ -232,7 +208,6 @@ export default function App() {
         />
       )}
 
-      {/* Admin Add/Edit Form modal overlay */}
       {showFormModal && (
         <HotelFormModal 
           hotel={adminActiveHotel} 
@@ -241,7 +216,6 @@ export default function App() {
         />
       )}
 
-      {/* Toast Notification popup stack */}
       <div className="toast-container">
         {toasts.map(toast => (
           <div key={toast.id} className={`toast ${toast.type}`}>

@@ -4,15 +4,13 @@ export default function Header({ viewMode, setViewMode, theme, toggleTheme }) {
   return (
     <header className="header-glass">
       <div className="container-custom header-container">
-        {/* Logo */}
+        
         <div className="logo-group" onClick={() => setViewMode('explore')}>
           <div className="logo-icon">H</div>
           <span className="logo-text">Hotel Haven</span>
         </div>
 
-        {/* Navigation & Theme Toggle */}
         <div className="nav-actions">
-          {/* Mode switch */}
           <div className="view-toggle-pill">
             <button 
               className={`toggle-pill-btn ${viewMode === 'explore' ? 'active' : ''}`}
@@ -41,7 +39,6 @@ export default function Header({ viewMode, setViewMode, theme, toggleTheme }) {
             </button>
           </div>
 
-          {/* Theme switcher */}
           <button 
             className="theme-toggle-btn"
             onClick={toggleTheme}

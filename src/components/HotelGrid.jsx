@@ -28,7 +28,6 @@ export default function HotelGrid({ hotels, onViewDetails, filters, setFilters, 
 
   return (
     <div className="hotels-results animate-fade">
-      {/* Header with Sort and Count */}
       <div className="results-header">
         <div className="results-count">
           Showing <strong>{hotels.length}</strong> of <strong>{totalCount}</strong> hotels
@@ -47,7 +46,6 @@ export default function HotelGrid({ hotels, onViewDetails, filters, setFilters, 
         </div>
       </div>
 
-      {/* Grid of Cards */}
       {hotels.length > 0 ? (
         <div className="hotels-grid">
           {hotels.map((hotel) => (
@@ -78,7 +76,6 @@ export default function HotelGrid({ hotels, onViewDetails, filters, setFilters, 
         </div>
       )}
 
-      {/* Pagination Controls */}
       {totalCount > parseInt(filters.limit || 12) && (
         <div className="pagination-container">
           <button 

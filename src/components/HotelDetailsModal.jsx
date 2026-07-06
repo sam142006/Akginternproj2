@@ -7,12 +7,10 @@ export default function HotelDetailsModal({ hotelId, onClose, addToast }) {
   const [error, setError] = useState(null);
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
 
-  // Booking states
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState(1);
 
-  // Calculate default dates (today & tomorrow)
   useEffect(() => {
     const today = new Date();
     const tomorrow = new Date();
@@ -29,7 +27,6 @@ export default function HotelDetailsModal({ hotelId, onClose, addToast }) {
     setCheckOut(formatDate(tomorrow));
   }, []);
 
-  // Fetch hotel details from local API integration
   useEffect(() => {
     let isMounted = true;
     setLoading(true);
@@ -91,7 +88,6 @@ export default function HotelDetailsModal({ hotelId, onClose, addToast }) {
     ? hotel.photos
     : [hotel.thumbnail || "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80"];
 
-  // Booking calculations
   const dateDiff = () => {
     if (!checkIn || !checkOut) return 0;
     const start = new Date(checkIn);
@@ -103,8 +99,8 @@ export default function HotelDetailsModal({ hotelId, onClose, addToast }) {
   const nights = dateDiff();
   const baseRate = parseFloat(hotel.price || 0);
   const totalBase = baseRate * nights;
-  const taxRate = 0.12; // 12% GST
-  const serviceFee = 250; // Flat fee
+  const taxRate = 0.12;
+  const serviceFee = 250;
   const taxes = totalBase * taxRate;
   const grandTotal = totalBase + taxes + (nights > 0 ? serviceFee : 0);
 
@@ -122,15 +118,12 @@ export default function HotelDetailsModal({ hotelId, onClose, addToast }) {
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
-        {/* Close Button */}
         <button className="modal-close-btn" onClick={onClose} aria-label="Close modal">
           &times;
         </button>
 
         <div className="details-grid">
-          {/* Left Column: Gallery & Info */}
           <div>
-            {/* Gallery */}
             <div className="details-gallery">
               <div className="details-main-img-wrapper">
                 <img 
@@ -154,7 +147,6 @@ export default function HotelDetailsModal({ hotelId, onClose, addToast }) {
               )}
             </div>
 
-            {/* Info details */}
             <div className="details-info">
               <div className="details-header">
                 <h2 className="details-title">{hotel.name}</h2>
@@ -177,7 +169,6 @@ export default function HotelDetailsModal({ hotelId, onClose, addToast }) {
               <h4 className="details-desc-title">About the Property</h4>
               <p className="details-desc">{hotel.description || "No detailed description available for this property."}</p>
 
-              {/* Core Amenities mock */}
               <h4 className="details-desc-title">Popular Amenities</h4>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '20px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -202,7 +193,6 @@ export default function HotelDetailsModal({ hotelId, onClose, addToast }) {
             </div>
           </div>
 
-          {/* Right Column: Booking Card */}
           <div>
             <div className="booking-card">
               <div className="booking-header">

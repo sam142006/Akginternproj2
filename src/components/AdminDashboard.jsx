@@ -3,7 +3,6 @@ import React from 'react';
 export default function AdminDashboard({ hotels, onAddHotel, onEditHotel, onDeleteHotel }) {
   return (
     <div className="admin-dashboard-container container-custom animate-fade">
-      {/* Admin header */}
       <div className="admin-header">
         <div>
           <h2 style={{ fontSize: '28px', fontWeight: '800' }}>Property Listings Manager</h2>
@@ -20,7 +19,6 @@ export default function AdminDashboard({ hotels, onAddHotel, onEditHotel, onDele
         </button>
       </div>
 
-      {/* Property listings table */}
       <div className="admin-table-wrapper">
         {hotels.length > 0 ? (
           <table className="admin-table">
@@ -36,7 +34,6 @@ export default function AdminDashboard({ hotels, onAddHotel, onEditHotel, onDele
             <tbody>
               {hotels.map((hotel) => (
                 <tr key={hotel.id}>
-                  {/* Property Details */}
                   <td>
                     <div className="admin-cell-hotel">
                       <img 
@@ -51,15 +48,12 @@ export default function AdminDashboard({ hotels, onAddHotel, onEditHotel, onDele
                     </div>
                   </td>
 
-                  {/* Location */}
                   <td>{hotel.location}</td>
 
-                  {/* Price */}
                   <td style={{ fontWeight: '700' }}>
                     ₹{Number(hotel.price || 0).toLocaleString('en-IN')}
                   </td>
 
-                  {/* Rating */}
                   <td>
                     <div className="admin-rating-badge">
                       <span>★</span>
@@ -67,7 +61,6 @@ export default function AdminDashboard({ hotels, onAddHotel, onEditHotel, onDele
                     </div>
                   </td>
 
-                  {/* Actions */}
                   <td>
                     <div className="admin-action-btn-group" style={{ justifyContent: 'flex-end' }}>
                       <button 

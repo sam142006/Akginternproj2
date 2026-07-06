@@ -8,7 +8,6 @@ const CITIES = [
 export default function Filters({ filters, setFilters }) {
   const handleLocationClick = (city) => {
     if (filters.location === city) {
-      // Toggle off if already selected
       setFilters(prev => ({ ...prev, location: "", skip: 0 }));
     } else {
       setFilters(prev => ({ ...prev, location: city, skip: 0 }));
@@ -50,7 +49,6 @@ export default function Filters({ filters, setFilters }) {
         )}
       </div>
 
-      {/* Location Section */}
       <div className="filter-section">
         <h4 className="filter-section-title">Destinations</h4>
         <div className="location-badges-grid">
@@ -66,7 +64,6 @@ export default function Filters({ filters, setFilters }) {
         </div>
       </div>
 
-      {/* Price Range Section */}
       <div className="filter-section">
         <h4 className="filter-section-title">Budget (Max Nightly)</h4>
         <div className="range-container">
@@ -88,7 +85,6 @@ export default function Filters({ filters, setFilters }) {
         </div>
       </div>
 
-      {/* Rating Range Section */}
       <div className="filter-section">
         <h4 className="filter-section-title">Minimum Guest Rating</h4>
         <div className="range-container">

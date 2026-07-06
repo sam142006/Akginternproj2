@@ -48,13 +48,11 @@ export default function HotelFormModal({ hotel, onClose, onSubmit }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Basic Validation
     if (!formData.name.trim() || !formData.price || !formData.description.trim()) {
       alert("Please fill in all required fields.");
       return;
     }
 
-    // Process photo URLs
     const photos = formData.photosInput
       ? formData.photosInput.split(",").map(url => url.trim()).filter(url => url.length > 0)
       : [];
@@ -83,7 +81,6 @@ export default function HotelFormModal({ hotel, onClose, onSubmit }) {
           <h2 className="form-title">{hotel ? "Edit Hotel Listing" : "Add New Hotel Listing"}</h2>
           
           <form onSubmit={handleSubmit} className="form-grid">
-            {/* Hotel Name */}
             <div className="form-group full-width">
               <label htmlFor="hotel-name">Hotel Name *</label>
               <input 
@@ -97,7 +94,6 @@ export default function HotelFormModal({ hotel, onClose, onSubmit }) {
               />
             </div>
 
-            {/* Price */}
             <div className="form-group">
               <label htmlFor="hotel-price">Nightly Rate (₹) *</label>
               <input 
@@ -113,7 +109,6 @@ export default function HotelFormModal({ hotel, onClose, onSubmit }) {
               />
             </div>
 
-            {/* Location select */}
             <div className="form-group">
               <label htmlFor="hotel-location">Location / City *</label>
               <select 
@@ -128,7 +123,6 @@ export default function HotelFormModal({ hotel, onClose, onSubmit }) {
               </select>
             </div>
 
-            {/* Rating select */}
             <div className="form-group">
               <label htmlFor="hotel-rating">Initial Rating *</label>
               <select 
@@ -149,7 +143,6 @@ export default function HotelFormModal({ hotel, onClose, onSubmit }) {
               </select>
             </div>
 
-            {/* Thumbnail Image URL */}
             <div className="form-group">
               <label htmlFor="hotel-thumbnail">Thumbnail Image URL</label>
               <input 
@@ -162,7 +155,6 @@ export default function HotelFormModal({ hotel, onClose, onSubmit }) {
               />
             </div>
 
-            {/* Description */}
             <div className="form-group full-width">
               <label htmlFor="hotel-description">Description *</label>
               <textarea 
@@ -175,7 +167,6 @@ export default function HotelFormModal({ hotel, onClose, onSubmit }) {
               />
             </div>
 
-            {/* Photos (Comma separated) */}
             <div className="form-group full-width">
               <label htmlFor="hotel-photos">Image Gallery URLs (comma separated)</label>
               <input 
@@ -188,7 +179,6 @@ export default function HotelFormModal({ hotel, onClose, onSubmit }) {
               />
             </div>
 
-            {/* Actions buttons */}
             <div className="form-actions full-width" style={{ width: '100%' }}>
               <button type="button" className="form-cancel-btn" onClick={onClose}>
                 Cancel
